@@ -78,7 +78,7 @@ Mathematics**
 
 
 
-# 📊 Training &amp; Convergence Stats
+# 📊 Convergence Stats
 
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=Znoywho&background=0d1117&border=6d28d9&stroke=6d28d9&ring=a78bfa&fire=22d3ee&currStreakNum=a78bfa&sideNums=a78bfa&currStreakLabel=c9d1d9&sideLabels=c9d1d9&dates=8b949e" alt="Gradient update streak" />
@@ -90,10 +90,3 @@ Mathematics**
 <a href="https://github.com/Znoywho" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg" alt="Znoywho" height="30" width="40" /></a>
 <a href="https://linkedin.com/in/Thien Hao" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="Thien Hao" height="30" width="40" /></a>
 </p>
-
-<h3 align="left">Languages and Tools:</h3>
-
-
-
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=Znoywho&" alt="Znoywho" /></p>
-
