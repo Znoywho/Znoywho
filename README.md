@@ -30,23 +30,25 @@ print(me.introduce())
   </tr>
 </table>
 
-- 🌱 Training set $\mathcal{D}$ = **{Machine Learning, Deep Learning, Mathematics}**
+- 🌱 I'm currently learning **Machine Learning
+Deep Learning
+Mathematics**
 
-- 📫 How to reach me **znoywho1508@gmail.com**
+- 📫 How to reach me **znoywho1508@gamil.com**
 
 - ⚡ Fun fact **I kinda like mathematics**
 
 - 👨‍💻 All of my projects are available at **[https://github.com/Znoywho](https://github.com/Znoywho)**
 
 
-# 🔗 $\nabla$ Contact
+# 🔗 Connect
 <p align="center">
   <a href="https://github.com/Znoywho"><img src="https://img.shields.io/badge/GitHub-Znoywho-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
   <a href="https://linkedin.com/in/LINK-CUA-BAN"><img src="https://img.shields.io/badge/LinkedIn-Thien%20Hao-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="mailto:znoywho1508@gmail.com"><img src="https://img.shields.io/badge/Gmail-Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
 
-# 🛠️ Basis vectors $\{e_1, \dots, e_n\}$
+# 🛠️ Tech Stack
 <p align="center">
   <img src="https://skillicons.dev/icons?i=py" alt="python" width="48" height="48" />
   <img src="https://skillicons.dev/icons?i=cpp" alt="c++" width="48" height="48" />
@@ -76,24 +78,15 @@ print(me.introduce())
 
 
 
-# 🧮 Commit history as math
-
-Git history is a Merkle DAG $G = (V, E)$, each commit hashed from its parent:
-
-$$h_v = \mathrm{SHA1}(\text{content}_v \parallel h_{\text{parent}(v)})$$
-
-My contribution graph is a matrix $A \in \mathbb{N}^{7 \times 53}$, so I treat it as an image: rank-1 SVD, Sobel edges, and a weekly loss $L(t) = \frac{1}{1 + c_t}$. Regenerated daily by [`scripts/contrib_math.py`](scripts/contrib_math.py).
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Znoywho/Znoywho/output/contrib-math.svg" alt="Contribution matrix, rank-1 SVD, Sobel edges, loss curve" />
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Znoywho/Znoywho/output/snake.svg" alt="Snake path over the contribution grid" />
-</p>
-
 # 📊 Convergence Stats
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=Znoywho&background=1F1F28&border=2D4F67&stroke=2D4F67&ring=7E9CD8&fire=D27E99&currStreakNum=DCD7BA&sideNums=7E9CD8&currStreakLabel=DCD7BA&sideLabels=DCD7BA&dates=727169" alt="Gradient update streak" />
+  <img src="https://streak-stats.demolab.com/?user=Znoywho&background=0d1117&border=6d28d9&stroke=6d28d9&ring=a78bfa&fire=22d3ee&currStreakNum=a78bfa&sideNums=a78bfa&currStreakLabel=c9d1d9&sideLabels=c9d1d9&dates=8b949e" alt="Gradient update streak" />
+</p>
+
+
+<h3 align="left">Connect with me:</h3>
+<p align="left">
+<a href="https://github.com/Znoywho" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg" alt="Znoywho" height="30" width="40" /></a>
+<a href="https://linkedin.com/in/Thien Hao" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="Thien Hao" height="30" width="40" /></a>
 </p>
