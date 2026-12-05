@@ -1,20 +1,10 @@
-"""Turn a GitHub contribution graph into math: matrix A, rank-1 SVD, Sobel edges, loss curve.
+"""Math on a GitHub contribution graph: matrix A, rank-1 SVD, Sobel edges, loss curve.
 
-Usage: GITHUB_TOKEN=... python scripts/contrib_math.py <user> <out_dir>
-Outputs: contrib-math.svg, panel-{matrix,svd,sobel,loss}.svg, data.json.
-Recolor any SVG by editing its <style> block (classes l0..l4, bg, text, loss).
-Pure standard library, so the GitHub Action needs no installs.
+Pure standard library. Drawing lives in pixel_ui.py, the entry point is build_profile.py.
 """
 import json
 import math
-import os
-import sys
 import urllib.request
-
-# Minimal 5-step palette (ink -> paper), low to high values.
-PALETTE = ["#1F1F28", "#223249", "#2D4F67", "#7E9CD8", "#DCD7BA"]
-ACCENT = "#D27E99"  # sakura pink, used for the loss curve
-TEXT = "#DCD7BA"
 
 QUERY = """query($login:String!){user(login:$login){contributionsCollection{
 contributionCalendar{weeks{contributionDays{contributionCount weekday}}}}}}"""
@@ -111,101 +101,29 @@ def frobenius_relative_error(A, B):
     return math.sqrt(diff / total) if total else 0.0
 
 
+def quadratic_loss(x):
+    """Loss surface for the banner: f(x) = x^2."""
+    return x * x
+
+
+def quadratic_gradient(x):
+    """Its derivative: f'(x) = 2x."""
+    return 2.0 * x
+
+
+def gradient_descent_iterates(x0, lr, steps):
+    """Gradient descent: x_{k+1} = x_k - lr * f'(x_k), returns [x_0, ..., x_steps]."""
+    xs = [x0]
+    for _ in range(steps):
+        xs.append(xs[-1] - lr * quadratic_gradient(xs[-1]))
+    return xs
+
+
 def level_for(value, max_value):
     """Map a value in [0, max] to a palette level 0..4 (0 = empty)."""
     if max_value <= 0 or value <= 0:
         return 0
     return min(4, 1 + int(3.999 * value / max_value))
-
-
-def style_block():
-    """One <style> holding every color, so a whole SVG is recolored by editing this block."""
-    levels = "".join(f".l{k}{{fill:{c}}}" for k, c in enumerate(PALETTE))
-    return (
-        f"<style>{levels}.bg{{fill:{PALETTE[0]}}}text{{fill:{TEXT};font:11px monospace}}"
-        f".loss{{fill:none;stroke:{ACCENT};stroke-width:2}}</style>"
-    )
-
-
-def svg_document(width, height, body):
-    """Wrap body in an <svg> with background and the shared style block."""
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}">{style_block()}'
-        f'<rect class="bg" width="100%" height="100%" rx="6"/>{body}</svg>'
-    )
-
-
-def pixel_grid_svg(M, x0, y0, cell):
-    """Draw matrix M as square pixels; each <rect> gets class l0..l4 and a data-value."""
-    top = max(max(row) for row in M)
-    rects = []
-    for i, row in enumerate(M):
-        for j, val in enumerate(row):
-            rects.append(
-                f'<rect class="l{level_for(val, top)}" x="{x0 + j * cell}" y="{y0 + i * cell}" '
-                f'width="{cell - 1}" height="{cell - 1}" data-value="{val:.3g}"/>'
-            )
-    return "".join(rects)
-
-
-def loss_curve_svg(losses, x0, y0, cell, height):
-    """Draw L(t) as a stepped line; loss 1 at the top, like a normal loss plot."""
-    points = []
-    for t, loss in enumerate(losses):
-        y = y0 + (1 - loss) * height
-        points.append(f"{x0 + t * cell},{y:.1f} {x0 + (t + 1) * cell},{y:.1f}")
-    return f'<polyline class="loss" points="{" ".join(points)}"/>'
-
-
-CELL, PAD, LABEL_H, LOSS_H = 8, 16, 22, 40
-
-
-def build_panels(A):
-    """Return [(name, title, body_svg, body_height)] for every panel, drawn at y = 0."""
-    sigma, u, v = rank1_svd(A)
-    A1 = rank1_approximation(sigma, u, v)
-    grids = [
-        ("matrix", "A ∈ ℕ^(7×%d)   contributions as an image" % len(A[0]), A),
-        ("svd", "A₁ = σ₁u₁v₁ᵀ   rank-1 SVD, rel. error %.2f" % frobenius_relative_error(A, A1), A1),
-        ("sobel", "|∇A| = √((A∗Gx)² + (A∗Gy)²)   Sobel edges", sobel_magnitude(A)),
-    ]
-    panels = [
-        (name, title, pixel_grid_svg(M, PAD, LABEL_H - 4, CELL), LABEL_H + 7 * CELL)
-        for name, title, M in grids
-    ]
-    loss_body = loss_curve_svg(weekly_loss(A), PAD, LABEL_H, CELL, LOSS_H)
-    panels.append(("loss", "L(t) = 1 / (1 + cₜ)   weekly loss", loss_body, LABEL_H + LOSS_H))
-    return panels
-
-
-def panel_group(title, body, y):
-    """Place one panel's title and body at vertical offset y."""
-    return f'<g transform="translate(0,{y})"><text x="{PAD}" y="12">{title}</text>{body}</g>'
-
-
-def write_assets(A, out_dir):
-    """Write the combined SVG, one SVG per panel, and the raw matrices as JSON."""
-    os.makedirs(out_dir, exist_ok=True)
-    width = PAD * 2 + len(A[0]) * CELL
-    panels = build_panels(A)
-    combined, y = [], PAD
-    for name, title, body, h in panels:
-        combined.append(panel_group(title, body, y))
-        with open(os.path.join(out_dir, f"panel-{name}.svg"), "w", encoding="utf-8") as f:
-            f.write(svg_document(width, h + PAD * 2, panel_group(title, body, PAD)))
-        y += h + PAD
-    with open(os.path.join(out_dir, "contrib-math.svg"), "w", encoding="utf-8") as f:
-        f.write(svg_document(width, y, "".join(combined)))
-    sigma, u, v = rank1_svd(A)
-    data = {
-        "palette": PALETTE, "accent": ACCENT,
-        "A": A, "sigma1": sigma, "u1": u, "v1": v,
-        "A1": rank1_approximation(sigma, u, v),
-        "sobel": sobel_magnitude(A), "weekly_loss": weekly_loss(A),
-    }
-    with open(os.path.join(out_dir, "data.json"), "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=1)
 
 
 def self_check():
@@ -216,10 +134,5 @@ def self_check():
     flat = [[5.0] * 5 for _ in range(5)]
     assert sobel_magnitude(flat)[2][2] == 0.0
     assert weekly_loss([[0.0], [0.0]]) == [1.0]
-
-
-if __name__ == "__main__":
-    self_check()
-    user, out_dir = sys.argv[1], sys.argv[2]
-    write_assets(fetch_contribution_matrix(user, os.environ["GITHUB_TOKEN"]), out_dir)
-    print(f"wrote assets to {out_dir}")
+    xs = gradient_descent_iterates(4.0, 0.25, 3)
+    assert xs == [4.0, 2.0, 1.0, 0.5]  # lr 0.25 on x^2 halves x each step
